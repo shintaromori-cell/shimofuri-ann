@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="霜降り明星のオールナイトニッポンに登場する用語・ワード・コーナー名の解説集。">
+  <title>用語集 | 霜降り明星ANN まとめ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">霜降り明星ANN まとめ</h1>
+      <p class="site-subtitle">霜降り明星のオールナイトニッポン 放送まとめサイト</p>
+      <nav>
+        <a href="index.html">トップ</a>
+        <a href="episodes.html">放送一覧</a>
+        <a href="best.html">神回</a>
+        <a href="glossary.html">用語集</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <h2 class="page-title">用語集</h2>
+    <p class="page-desc">放送内で登場するワード・コーナー名・内輪ネタを解説しています。</p>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="用語を検索..."
+        autocomplete="off"
+      >
+      <span id="searchCount" class="search-count"></span>
+    </div>
+
+    <ul class="glossary-list" id="glossaryList">
+
+      <li class="glossary-item" data-tags="コーナー せいや">
+        <div class="glossary-term">○○○○（コーナー名）</div>
+        <div class="glossary-desc">このコーナーの説明を書く。いつ始まったか、どんな内容かなど。</div>
+        <span class="glossary-tag">コーナー</span>
+      </li>
+
+      <li class="glossary-item" data-tags="用語 粗品">
+        <div class="glossary-term">○○○○（用語・ワード）</div>
+        <div class="glossary-desc">この用語の説明を書く。どのエピソードで出てきたか、意味など。</div>
+        <span class="glossary-tag">用語</span>
+      </li>
+
+      <li class="glossary-item" data-tags="コーナー 二人">
+        <div class="glossary-term">○○○○（コーナー名）</div>
+        <div class="glossary-desc">このコーナーの説明を書く。</div>
+        <span class="glossary-tag">コーナー</span>
+      </li>
+
+    </ul>
+
+    <p id="noResult" class="no-result" style="display:none;">該当する用語が見つかりませんでした。</p>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>霜降り明星ANN まとめ｜非公式ファンサイト</p>
+    </div>
+  </footer>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const list = document.getElementById('glossaryList');
+    const noResult = document.getElementById('noResult');
+    const countEl = document.getElementById('searchCount');
+    const items = Array.from(list.querySelectorAll('.glossary-item'));
+
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      let visible = 0;
+
+      items.forEach(item => {
+        const term = item.querySelector('.glossary-term').textContent.toLowerCase();
+        const desc = item.querySelector('.glossary-desc').textContent.toLowerCase();
+        const tags = (item.dataset.tags || '').toLowerCase();
+        const match = !query || term.includes(query) || desc.includes(query) || tags.includes(query);
+
+        item.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+
+      noResult.style.display = visible === 0 ? '' : 'none';
+      countEl.textContent = query ? `${visible}件` : '';
+    });
+  </script>
+
+</body>
+</html>
